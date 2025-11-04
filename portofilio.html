@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gherbi Istrebek & Nesrine Ghenaia — Portfolio</title>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --text: #2f2f2f;
+      --muted: #6b6662;
+      --accent: #a8b2a1; 
+      --radius: 14px;
+      --maxw: 1100px;
+      --glass: rgba(255,255,255,0.85);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      padding:48px 20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 22px;
+      margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:baseline;
+      gap:12px;
+    }
+    .brand h1{
+      font-family:"Playfair Display",serif;
+      font-size:20px;
+      margin:0;
+      color:var(--text);
+      letter-spacing:0.4px;
+    }
+    .brand span{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      margin-left:18px;
+      font-weight:500;
+      font-size:14px;
+    }
+
+    .lang-switch{
+      display:inline-flex;
+      gap:10px;
+      background:transparent;
+      border-radius:999px;
+      padding:6px;
+      align-items:center;
+      font-size:14px;
+    }
+    .lang-btn{
+      cursor:pointer;
+      padding:6px 10px;
+      border-radius:8px;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .lang-btn.active{
+      background:var(--accent);
+      color:#fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+   
+    .hero {
+      background: linear-gradient(180deg, var(--glass), rgba(255,255,255,0.94));
+      border-radius:26px;
+      border:1px solid rgba(0,0,0,0.03);
+      padding:44px;
+      box-shadow:0 18px 50px rgba(20,20,20,0.06);
+      display:flex;
+      gap:36px;
+      align-items:center;
+      margin-bottom:34px;
+    }
+
+    .hero-left{
+      flex:1;
+    }
+    .names{
+      font-family:"Playfair Display",serif;
+      font-size:34px;
+      margin:0 0 6px 0;
+      color:var(--text);
+      letter-spacing:0.6px;
+    }
+    .role{
+      font-size:14px;
+      color:var(--muted);
+      margin:0 0 18px 0;
+    }
+    .intro{
+      font-size:16px;
+      line-height:1.7;
+      color:#4d4541;
+      margin-bottom:18px;
+      max-width:720px;
+    }
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:#fff;
+      padding:11px 20px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      letter-spacing:0.3px;
+      box-shadow:0 8px 24px rgba(24,24,24,0.06);
+    }
+
+    .hero-right{
+      width:260px;
+      text-align:center;
+    }
+    .badge{
+      background:var(--card);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 12px 30px rgba(25,25,25,0.04);
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid rgba(0,0,0,0.03);
+    }
+
+    
+    section{margin-bottom:28px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:26px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 12px 30px rgba(20,20,20,0.04);
+      border:1px solid rgba(0,0,0,0.03);
+    }
+
+    h2{
+      font-family:"Playfair Display",serif;
+      margin:0 0 12px 0;
+      color:var(--text);
+      font-size:20px;
+    }
+    p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .pill{
+      padding:8px 12px;
+      background:#fbfaf8;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.035);
+      font-size:13px;
+      color:var(--text);
+    }
+
+    
+    .project{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      padding:14px;
+      border-radius:12px;
+      transition:transform .22s ease, box-shadow .22s ease;
+      margin-bottom:12px;
+    }
+    .project:hover{
+      transform:translateY(-6px);
+      box-shadow:0 22px 50px rgba(12,12,12,0.06);
+    }
+    .thumb{
+      width:92px;
+      height:68px;
+      background:linear-gradient(135deg,#efefef,#f7f7f7);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-size:12px;
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .project-info h3{margin:0;font-size:15px;color:var(--text)}
+    .project-info p{margin-top:6px;font-size:13px;color:var(--muted)}
+
+    
+    .contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .contact-link{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;text-decoration:none;background:#fff;border:1px solid rgba(0,0,0,0.035);color:var(--muted);font-size:14px;
+    }
+
+    footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px;padding:8px 0}
+
+    .muted{color:var(--muted);font-size:13px}
+
+    
+    @media (max-width:920px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero-right{width:100%}
+      header{padding:12px}
+      .names{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <h1>Gherbi Istebrek &amp; Nesrine Ghenaia</h1>
+        <span class="muted">Portfolio — ISIL, L3</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:18px">
+        <nav>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="lang-switch" aria-hidden="false" style="margin-left:12px">
+          <button class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="btn-fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+    </header>
+
+    
+    <section class="hero" id="home">
+      <div class="hero-left">
+        
+        <h2 class="names lang en">Gherbi Istebrek &amp; Nesrine Ghenaia</h2>
+        <div class="role lang en">L3 Students — Information Systems &amp; Software Engineering<br>University of Algiers 1</div>
+        <p class="intro lang en">
+We are third-year ISIL students at the University of Algiers 1.  
+We learn about web development, UI design, and practical software solutions.  
+We create small projects and prototypes using HTML/CSS/JS and design interfaces in Figma.
+</p>
+
+        <a class="cta lang en" href="#projects">View our projects</a>
+
+        <h2 class="names lang fr" style="display:none">Gherbi Istrebek &amp; Nesrine Ghenaia</h2>
+        <div class="role lang fr" style="display:none">Étudiantes L3 — Ingénierie des Systèmes d'Information et du Logiciel<br>Université d'Alger 1</div>
+        <p class="intro lang fr" style="display:none">
+Nous sommes étudiantes en troisième année ISIL à l'Université d'Alger 1.  
+Nous apprenons le développement web, le design d’interface et la création de solutions logicielles pratiques.  
+Nous réalisons de petits projets et prototypes avec HTML/CSS/JS et concevons des interfaces sur Figma.
+</p>
+
+        <a class="cta lang fr" href="#projects" style="display:none">Voir nos projets</a>
+      </div>
+
+      <div class="hero-right">
+        <div class="badge lang en">ISIL — University of Algiers 1</div>
+        <div class="badge lang fr" style="display:none">ISIL — Université d'Alger 1</div>
+
+        <div style="height:16px"></div>
+
+        <div class="badge lang en">Figma • HTML • CSS • JS • Java • C</div>
+        <div class="badge lang fr" style="display:none">Figma • HTML • CSS • JS • Java • C</div>
+      </div>
+    </section>
+
+    
+    <section id="about">
+      <div class="grid">
+        <div class="card">
+          <h2 class="lang en">About</h2>
+          <h2 class="lang fr" style="display:none">À propos</h2>
+
+          <p class="lang en">
+            We are final-year ISIL students at the University of Algiers 1. Our focus is on modern web applications and intuitive user interfaces.
+            We enjoy transforming ideas into clean, functional prototypes.
+          </p>
+          <p class="lang fr" style="display:none">
+            Nous sommes étudiantes en dernière année ISIL à l'Université d'Alger 1. Nous nous intéressons aux applications web modernes et aux interfaces utilisateur intuitives.
+            Nous aimons transformer des idées en prototypes propres et fonctionnels.
+          </p>
+
+          <div style="height:12px"></div>
+          <p class="muted"><strong class="lang en">Education:</strong><strong class="lang fr" style="display:none">Formation :</strong>
+            <span class="lang en">University of Algiers 1 — Bachelor, L3 ISIL</span>
+            <span class="lang fr" style="display:none">Université d'Alger 1 — Licence L3 ISIL</span>
+          </p>
+        </div>
+
+        <div class="card" id="skills">
+          <h2 class="lang en">Skills</h2>
+          <h2 class="lang fr" style="display:none">Compétences</h2>
+
+          <p class="lang en">Main technical skills and tools we use:</p>
+          <p class="lang fr" style="display:none">Principales compétences techniques et outils que nous utilisons :</p>
+
+          <div class="skills-list">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Java</span>
+            <span class="pill">C</span>
+            <span class="pill">Figma</span>
+            <span class="pill">Communication</span>
+            <span class="pill">Teamwork</span>
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Creativity</span>
+            <span class="pill">VS Code</span>
+            <span class="pill">Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects">
+      <h2 class="lang en">Projects</h2>
+      <h2 class="lang fr" style="display:none">Projets</h2>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <div class="project">
+            <div class="thumb">Preview</div>
+            <div class="project-info">
+              <h3 class="lang en">Student Attendance System</h3>
+              <h3 class="lang fr" style="display:none">Système de gestion des présences étudiantes</h3>
+              <p class="lang en">A web-based system to manage student attendance — sessions, tracking, and reporting.</p>
+              <p class="lang fr" style="display:none">Système web pour gérer les présences étudiantes — sessions, pointage et rapports.</p>
+             
+<div style="margin-top:10px;">
+  <a href=https://github.com/mamiteaa/attendance_project/ 
+     target="_blank" 
+     style="display:inline-block; background:#a8b2a1; color:#fff; padding:8px 16px; border-radius:10px; text-decoration:none; font-size:13px; margin-right:8px;">
+     🌷 View  Project
+  </a>
+
+  
+</div>
+
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="thumb">UI</div>
+            <div class="project-info">
+              <h3 class="lang en">Amazon Clone</h3>
+              <h3 class="lang fr" style="display:none">Clone Amazon</h3>
+              <p class="lang en">A modern e-commerce UI built with HTML, CSS, and JavaScript (front-end only).</p>
+              <p class="lang fr" style="display:none">Interface e-commerce moderne réalisée en HTML, CSS et JavaScript (front-end).</p>
+              <a href=https://github.com/nesrine-ghn/amazon-clone/ target="_blank" class="cta" style="margin-top:10px;display:inline-block;">💻 View Project</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="lang en">Details & Links</h2>
+          <h2 class="lang fr" style="display:none">Détails & Liens</h2>
+
+         
+          <div class="contact-row">
+            <a class="contact-link" id="linkedin-link" href="https://www.linkedin.com/in/istebrek-gherbi-8a9a32371/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="contact-link" id="github-link" href="https://github.com/mamiteaa" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-link" id="email-link" href="mailto:mamiteist13@mail.com" >example@mail.com</a>
+            <a class="contact-link" id="linkedin-link" href=https://www.linkedin.com/in/nesrine-ghenaia-68b671395/ target="_blank" rel="noopener">LinkedIn</a>
+            <a class="contact-link" id="github-link" href="https://github.com/nesrine-ghn" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-link" id="email-link" href=mailto:nesrineghenaiar@gmail.com >example@mail.com</a>
+          </div>
+
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card">
+        <h2 class="lang en">Contact</h2>
+        <h2 class="lang fr" style="display:none">Contact</h2>
+
+        <p class="lang en">You can reach us via LinkedIn or GitHub.</p>
+        <p class="lang fr" style="display:none">Vous pouvez nous contacter via LinkedIn ou GitHub. </p>
+
+        <div class="contact-row">
+  <!-- Istebrek -->
+  <a class="contact-link" href="https://www.linkedin.com/in/istebrek-gherbi-8a9a32371/" target="_blank" rel="noopener">LinkedIn (Istebrek)</a>
+  <a class="contact-link" href="https://github.com/mamiteaa" target="_blank" rel="noopener">GitHub (Istebrek)</a>
+  <a class="contact-link" href="mailto:mamiteist13@mail.com">mamiteist13@mail.com</a>
+
+  <!-- Nesrine -->
+  <a class="contact-link" href="https://www.linkedin.com/in/nesrine-ghenaia-68b671395/" target="_blank" rel="noopener">LinkedIn (Nesrine)</a>
+  <a class="contact-link" href="https://github.com/nesrine-ghn" target="_blank" rel="noopener">GitHub (Nesrine)</a>
+  <a class="contact-link" href="mailto:nesrineghenaiar@gmail.com">nesrineghenaiar@gmail.com</a>
+</div>
+
+      </div>
+    </section>
+
+    <footer>
+      <span class="lang en">© 2025 Gherbi Istebrek &amp; Nesrine Ghenaia — University of Algiers 1</span>
+      <span class="lang fr" style="display:none">© 2025 Gherbi Istebrek &amp; Nesrine Ghenaia — Université d'Alger 1</span>
+    </footer>
+  </div>
+
+  <script>
+    
+    const btnEn = document.getElementById('btn-en');
+    const btnFr = document.getElementById('btn-fr');
+
+    function setLanguage(lang) {
+      document.querySelectorAll('.lang').forEach(el => {
+        if (el.classList.contains(lang)) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      if (lang === 'en') {
+        btnEn.classList.add('active'); btnEn.setAttribute('aria-pressed','true');
+        btnFr.classList.remove('active'); btnFr.setAttribute('aria-pressed','false');
+      } else {
+        btnFr.classList.add('active'); btnFr.setAttribute('aria-pressed','true');
+        btnEn.classList.remove('active'); btnEn.setAttribute('aria-pressed','false');
+      }
+    }
+
+    btnEn.addEventListener('click', () => setLanguage('en'));
+    btnFr.addEventListener('click', () => setLanguage('fr'));
+
+
+    const userLang = navigator.language || navigator.userLanguage;
+    if (userLang && userLang.toLowerCase().startsWith('fr')) {
+      setLanguage('fr');
+    } else {
+      setLanguage('en');
+    }
+  </script>
+</body>
+</html>
